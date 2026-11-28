@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Item - Campus Lost & Found</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="brand">Campus Lost & Found</a>
+    <ul id="nav-links"></ul>
+  </nav>
+
+  <div class="auth-card" style="max-width: 540px;">
+    <h2>Report Lost or Found Item</h2>
+    <div id="report-msg" class="error-msg"></div>
+    <form id="report-form">
+      <div class="form-group">
+        <label>Status Type</label>
+        <select id="type" required>
+          <option value="Lost">Lost</option>
+          <option value="Found">Found</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Item Title</label>
+        <input type="text" id="title" required placeholder="e.g., Blue HP Laptop Bag" />
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select id="category">
+          <option value="Electronics">Electronics</option>
+          <option value="ID / Cards">ID / Cards</option>
+          <option value="Books / Notes">Books / Notes</option>
+          <option value="Accessories">Accessories</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Location</label>
+        <input type="text" id="location" required placeholder="e.g., Central Library 2nd Floor" />
+      </div>
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" id="date" required />
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="description" rows="3" required placeholder="Color, brand, identifying details..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Item Photo (Optional)</label>
+        <input type="file" id="image" accept="image/*" />
+      </div>
+      <button type="submit" class="btn btn-primary">Submit Report</button>
+    </form>
+  </div>
+
+  <script type="module" src="js/report.js"></script>
+</body>
+</html>
