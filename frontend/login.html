@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login / Register - Campus Lost & Found</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="brand">Campus Lost & Found</a>
+    <ul id="nav-links"></ul>
+  </nav>
+
+  <div class="auth-card">
+    <h2 id="form-title">Login</h2>
+    <div id="feedback" class="error-msg"></div>
+
+    <form id="auth-form">
+      <div class="form-group" id="name-group" style="display: none;">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Enter your full name" />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" required placeholder="you@campus.edu" />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" required placeholder="••••••••" minlength="5" />
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="submit-btn">Login</button>
+    </form>
+
+    <p class="switch-text" id="switch-wrapper">
+      Don't have an account? <a id="toggle-mode">Create one</a>
+    </p>
+  </div>
+
+  <script type="module">
+    import { apiRequest } from './js/api.js';
+    import { checkAuth } from './js/auth.js';
+
+    checkAuth();
+
+    let isRegister = false;
+    const formTitle = document.getElementById('form-title');
+    const nameGroup = document.getElementById('name-group');
+    const nameInput = document.getElementById('name');
+    const submitBtn = document.getElementById('submit-btn');
+    const feedback = document.getElementById('feedback');
+    const switchWrapper = document.getElementById('switch-wrapper');
+
+    function renderMode() {
+      feedback.textContent = '';
+      if (isRegister) {
+        formTitle.textContent = 'Create Account';
+        nameGroup.style.display = 'block';
+        nameInput.required = true;
+        submitBtn.textContent = 'Register';
+        switchWrapper.innerHTML = 'Already have an account? <a id="toggle-mode">Login here</a>';
+      } else {
+        formTitle.textContent = 'Login';
+        nameGroup.style.display = 'none';
+        nameInput.required = false;
+        submitBtn.textContent = 'Login';
+        switchWrapper.innerHTML = 'Don\'t have an account? <a id="toggle-mode">Create one</a>';
+      }
+      document.getElementById('toggle-mode').addEventListener('click', () => {
+        isRegister = !isRegister;
+        renderMode();
+      });
+    }
+
+    document.getElementById('toggle-mode').addEventListener('click', () => {
+      isRegister = !isRegister;
+      renderMode();
+    });
+
+    document.getElementById('auth-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      feedback.className = 'error-msg';
+      feedback.textContent = '';
+      submitBtn.disabled = true;
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const name = nameInput.value.trim();
+
+      try {
+        const endpoint = isRegister ? '/auth/register' : '/auth/login';
+        const payload = isRegister ? { name, email, password } : { email, password };
+        const data = await apiRequest(endpoint, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('user', JSON.stringify(data.user));
+        feedback.className = 'success-msg';
+        feedback.textContent = isRegister ? 'Account created! Redirecting...' : 'Login successful! Redirecting...';
+        setTimeout(() => {
+          window.location.href = data.user.role === 'admin' ? 'admin.html' : 'dashboard.html';
+        }, 500);
+      } catch (err) {
+        feedback.textContent = err.message;
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

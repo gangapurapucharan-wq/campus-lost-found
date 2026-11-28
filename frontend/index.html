@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Lost & Found - Feed</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="brand">Campus Lost & Found</a>
+    <ul id="nav-links"></ul>
+  </nav>
+
+  <div class="container">
+    <h1>Lost & Found Feed</h1>
+    <div class="filters">
+      <input type="text" id="search-input" placeholder="Search title, description, location..." />
+      <select id="type-filter">
+        <option value="All">All Types</option>
+        <option value="Lost">Lost</option>
+        <option value="Found">Found</option>
+      </select>
+      <button id="filter-btn" class="btn btn-outline">Search</button>
+    </div>
+
+    <div id="items-grid" class="grid"></div>
+  </div>
+
+  <div id="claim-modal" class="modal">
+    <div class="modal-box">
+      <h3>Submit Claim</h3>
+      <p id="claim-item-title" style="margin: 0.5rem 0; color: var(--muted);"></p>
+      <form id="claim-form">
+        <input type="hidden" id="claim-item-id" />
+        <div class="form-group">
+          <label for="proof-desc">Proof of Ownership</label>
+          <textarea id="proof-desc" rows="3" required placeholder="Describe unique marks, contents, serial number..."></textarea>
+        </div>
+        <div style="display:flex; gap:0.5rem;">
+          <button type="submit" class="btn btn-primary">Submit Claim</button>
+          <button type="button" id="close-modal" class="btn btn-outline">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>
